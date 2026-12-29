@@ -1,0 +1,265 @@
+                                      SYF 109 ÇALIŞAN KOD
+print("=== KOD-ASİSTAN SİSTEMİNE HOŞ GELDİNİZ ===")
+kullanici_adi = input("Lütfen adınızı giriniz: ")
+print(f"Merhaba {kullanici_adi}. Giriş başarılı. Lütfen yapmak istediğiniz işlemi seçiniz:\n")
+print("1 - Siber Güvenlik ve Kimlik Doğrulama Testi")
+print("2 - Kararlı Vücut Kitle İndeksi Hesaplayıcı")
+print("3 - Sistem Sürüm Bilgisi ve Çıkış")
+secim = input("\nSeçiminiz (1/2/3): ")
+if secim == "1":
+    print("\n[SİBER GÜVENLİK MODÜLÜ AKTİF]")
+    kullanici_turu = input("Kullanıcı türünüzü giriniz (Yönetici/Misafir): ")
+    if kullanici_turu == "Yönetici":
+        print("Tam yetki sağlandı. Tüm kaynak kodlar erişime açık.")
+    elif kullanici_turu == "Misafir":
+        print("Kısıtlı yetki sağlandı. Sadece okuma modundasınız.")
+    else:
+        print("Tanımsız Rol! Güvenlik protokolü devreye girdi.")
+elif secim == "2":
+    print("\n[VÜCUT KİTLE İNDEKSİ HESAPLAYICI AKTİF]")
+    kilo = float(input("Kilonuzu giriniz (kg): "))
+    boy = float(input("Boyunuzu giriniz (Örn: 1.75): "))
+    vki = kilo / (boy ** 2)
+    print(f"\nHesaplanan İndeks Değeriniz: {vki:.2f}")
+ if vki < 18.5:
+        print("Durum: Standart değerlerin altındasınız.")
+    elif 18.5 <= vki < 25:
+        print("Durum: Tebrikler, standart değerdesiniz.")
+    else:
+        print("Durum: Standart değerlerin üzerindesiniz.")
+elif secim == "3":
+    print(f"\nSistemden çıkılıyor... Güvenli günler dileriz {kullanici_adi}.")
+    print("Mevcut Proje Deposu: GitHub v0.3 - Kararlı Sürüm.")
+else:print("\nHatalı Seçim! Lütfen menüde belirtilen rakamlardan (1, 2 veya 3) birini giriniz.")
+SYF 110 ÇALIŞAN KOD
+rol_girdisi = input("Rol bilgisini giriniz (yonetici / personel): ").strip()
+guvenlik_girdisi = input("Güvenlik derecesini giriniz: ").strip()
+
+# Rol bilgisini küçük harfe dönüştür
+rol = rol_girdisi.lower()
+
+# Güvenlik derecesini güvenli şekilde tam sayıya çevir
+try:
+    guvenlik_derecesi = int(guvenlik_girdisi)
+    gecerli_sayi = True
+except ValueError:
+    guvenlik_derecesi = None
+    gecerli_sayi = False
+
+if rol == "yonetici":
+    print("Erişim izni verildi. Hoş Geldiniz Sayın Yönetici.")
+elif rol == "personel":
+    if not gecerli_sayi:
+        print("Hatalı güvenlik derecesi girişi! Lütfen tam sayı giriniz.")
+    elif guvenlik_derecesi >= 3:
+        print("Erişim izni verildi. Laboratuvar alanına geçebilirsiniz.")
+    else:
+        print("Erişim engellendi. Yetersiz güvenlik derecesi!")
+else:
+    print("Hatalı rol tanımlaması! Güvenlik protokolü devreye girdi.")
+
+
+
+
+
+
+
+SYF 118 DÜZENLENMİŞ KOD
+print("=== KOD-ASİSTAN AKTİF ÇALIŞMA ORTAMI BAŞLATILDI ===")
+while True:
+    print("\n--- ANA MENÜ ---")
+    print("1 - Sepet ve İndirim Hesaplama Katmanı")
+    print("2 - Sistem Durum Raporunu Görüntüle")
+    print("3 - Güvenli Çıkış")
+    print("----------------")
+    secim = input("Lütfen yapmak istediğiniz işlemin numarasını giriniz (1/2/3): ").strip()
+    if secim == "1":
+        print("\n[MODÜL TETİKLENDİ: Sepet Hesaplama]")
+        tutar = float(input("Sepet tutarını giriniz (TL): "))
+        if tutar > 500:
+            print(f"%10 İndirim Uygulandı! Ödenecek Tutar: {tutar * 0.90:.2f} TL")
+        else:
+            print(f"Net Ödenecek Tutar: {tutar:.2f} TL")
+    elif secim == "2":
+        print("\n[MODÜL TETİKLENDİ: Örnek Sistem Durumu Raporu]")
+        print("Mevcut Sürüm: Kod-Asistan v0.3")
+        print("Bellek Durumu: RAM Kararlı | Çekirdek Motor: Aktif")
+        print("Depo Entegrasyonu: Bulut Deposu Bağlantısı Hazır.")
+    elif secim == "3":
+        print("\nGüvenli çıkış protokolü devreye girdi.")
+        print("Güvenli günler dileriz!")
+        break
+    else:
+        print("\nHatalı Seçim! Girdiğiniz değer menü standartlarına uymuyor.")
+        print("Lütfen yalnızca 1, 2 veya 3 değerlerinden birini giriniz.")
+
+
+
+
+
+SYF 123 DÜZENLENMİŞ KOD
+import random
+
+print("=== KOD-ASİSTAN: SAYI TAHMİN OYUNU MODÜLÜ AKTİF ===")
+print("Sistem 1 ile 50 arasında gizli bir sayı belirledi. Bulmak için 5 hakkınız var!\n")
+
+gizli_sayi = random.randint(1, 50)
+kalan_hak = 5
+tahmin_sayaci = 0
+
+while kalan_hak > 0:
+    girdi = input(f"Kalan Hakkınız ({kalan_hak}). Tahmininizi giriniz: ").strip()
+    tahmin = int(girdi)
+
+    if tahmin < 1 or tahmin > 50:
+        print("Uyarı: Tahmininiz 1 ile 50 arasında olmalıdır!")
+        print("Sistem kararlılığını korumak için bu adım atlanıyor ve hakkınız eksilmiyor.\n")
+        continue
+    tahmin_sayaci += 1
+    kalan_hak -= 1
+    if tahmin == gizli_sayi:
+        print(f"\nTebrikler! Gizli sayıyı {tahmin_sayaci}. denemenizde buldunuz.")
+        break
+    elif tahmin > gizli_sayi:
+        print("İpucu: Daha KÜÇÜK bir sayı girmelisiniz.\n")
+    else:
+        print("İpucu: Daha BÜYÜK bir sayı girmelisiniz.\n")
+if kalan_hak == 0 and tahmin != gizli_sayi:
+    print("\nMaalesef tahmin hakkınız bitti ve oyun sonlandı.")
+    print(f"Sistemin belirlediği gizli sayı: {gizli_sayi} idi. Bir sonraki sefere başarılar!")
+print("\n=== OYUN MODÜLÜ KAPATILDI ===")
+SYF 127 DÜZENLENMİŞ KOD
+
+print("=== KOD-ASİSTAN: DİNAMİK SEPET YÖNETİM PANELİ ===")
+print("NOT: Ürün fiyatlarını sırayla giriniz. Veri girişini bitirmek için 'HESAPLA' yazınız.\n")
+sepet_listesi = []
+while True:
+    girdi = input("Ürün Fiyatı veya Komut: ").strip()
+    if girdi.upper() == "HESAPLA":
+        print("Veri girişi sonlandırıldı. Hesaplama katmanına geçiliyor...")
+        break
+    else:
+     urun_fiyatı = float(girdi)      
+        if urun_fiyatı <= 0:
+            print("Hata: Ürün fiyatı sıfır veya negatif olamaz!")
+            print("Bu kararsız veri listeye eklenmeden atlanıyor...\n")
+
+            continue
+        sepet_listesi.append(urun_fiyatı)
+        print(f"{urun_fiyatı:.2f} TL sepete eklendi. (Güncel Ürün Adedi: {len(sepet_listesi)})\n")
+print("\n=== FATURA DETAY RAPORU ===")
+toplam_tutar = 0
+urun_sayaci = 1
+
+for fiyat in sepet_listesi:
+    print(f"{urun_sayaci}. Ürün Bedeli: {fiyat:.2f} TL")
+    toplam_tutar += fiyat
+    urun_sayaci += 1
+print("---------------------------")
+print(f"Sepetteki Toplam Ürün: {len(sepet_listesi)} Adet")
+print(f"Net Ödenecek Tutar: {toplam_tutar:.2f} TL")
+print("===========================")
+SYF 131-132 DÜZELTİLMİŞ KOD
+# DENETLENMİŞ VE DÜZENLENMİŞ SEPET YÖNETİM SİSTEMİ (PEP 8)
+sepet_listesi = [100.0, 250.0, 75.0]
+print("--- Yapay Zekâ Sepet Yönetim Sistemi ---")
+while True:
+    girdi = input("Ürün fiyatı giriniz veya çıkmak için 'ÇIKIŞ' yazınız: ").strip()
+    if girdi.upper() == "ÇIKIŞ":
+        print("Hesaplama yapılıyor...")
+        break
+    try:
+        fiyat = float(girdi)
+        if fiyat <= 0:
+            print("Uyarı: Ürün fiyatı sıfırdan büyük olmalıdır.")
+            continue
+    except ValueError:
+        print("Hata: Lütfen geçerli bir sayı veya 'ÇIKIŞ' giriniz.")
+        continue
+    sepet_listesi.append(fiyat)
+    print(f"Ürün eklendi. Sepetteki Ürün Sayısı: {len(sepet_listesi)}")
+sayac = 0
+while sayac < len(sepet_listesi):
+    print(f"Doğrulanıyor... Ürün {sayac + 1}: {sepet_listesi[sayac]:.2f} TL")
+    sayac += 1
+print("\n--- Sepetteki Tüm Ürünler ---")
+for sira, urun in enumerate(sepet_listesi, start=1):
+    print(f"{sira}. Ürün: {urun:.2f} TL")
+if sepet_listesi:
+    son_indeks = len(sepet_listesi) - 1
+    print(f"\nEn son eklenen ürünün fiyatı: {sepet_listesi[son_indeks]:.2f} TL")
+    print(f"Toplam Tutar: {sum(sepet_listesi):.2f} TL")
+else:   print("\nSepette ürün bulunmuyor.")
+Hata Türü	Hatayı Barındıran Satır Aralığı	Kök Neden ve Mantıksal Kusur
+Yapısal Hata 	while True: ve while sayac < 3: bloklarının içindeki satırlar	Döngü (while) ve koşul (if/else) bloklarına ait satırlar girintilenmemiş. Bu durum Python'da IndentationError üretir ve programın hiç başlamamasına yol açar.
+Mantıksal Sınır Hatası 	son_indeks = len(sepet_listesi) ve sepet_listesi[son_indeks] satırları	Python'da liste indeksleri 0dan başlar; son elemanın indeksi len(sepet_listesi) - 1 olmalıdır. len(sepet_listesi) değeri listenin uzunluğuna eşit olduğu için sınır dışına çıkar ve IndexError hatası verir.
+Döngü / Mantık & Veri Dönüşümü Kusuru 	fiyat = float(girdi) ve while sayac < 3: bloğu	Kullanıcı sayı yerine farklı veya geçersiz bir metin girdiğinde float(girdi) dönüşümü ValueError verip programı çökertir.
+while sayac < 3: döngüsü sepet eleman sayısına göre değil sabit 3 kez çalışır; ayrıca döngü bittikten sonra sepet listesi yazdırılmamıştır.
+
+
+
+
+
+
+
+
+
+
+
+SYF 135 DÜZENELNMİŞ HALİ
+
+import turtle
+print("=== KOD-ASİSTAN: DÖNGÜSEL GRAFİKSEL GÖRSELLEŞTİRME ===")
+kenar_sayisi = int(
+    input("Çizilmesini istediğiniz çokgenin kenar sayısını giriniz (Örn: 3, 5, 6, 8): ")
+)
+if kenar_sayisi < 3:
+    print("Hata: Bir çokgen oluşturabilmek için en az 3 kenara ihtiyaç vardır!")
+else:
+
+    donme_acisi = 360 / kenar_sayisi
+    print(f"\nHesaplanan Dış Açı: {donme_acisi:.1f} Derece.")
+    print("Grafik motoru tetikleniyor, lütfen açılan pencereyi izleyiniz...")
+
+
+    asistan_kalem = turtle.Turtle()
+    asistan_kalem.pencolor("purple")  
+    asistan_kalem.pensize(3)
+
+    for sira in range(kenar_sayisi):
+        asistan_kalem.forward(80)  
+        asistan_kalem.right(donme_acisi) 
+
+    print("Görselleştirme algoritması başarıyla tamamlandı.")
+    turtle.done()
+
+
+
+
+
+ SYF 138 DÜZENLİ HALİ
+
+import turtle
+
+print("=== KOD-ASİSTAN: AKTİF DÖNDÜRÜLMÜŞ ÜÇGEN DESENİ ===")
+print("Grafik penceresi açılıyor, iç içe döngülerin mekanizmasını izleyiniz...\n")
+
+
+asistan_kalem = turtle.Turtle()
+asistan_kalem.speed(0)  # Çizimi hızlandırmak için en yüksek hız (0) modu
+asistan_kalem.pencolor("blue")  # Mavi tasarım rengi
+asistan_kalem.pensize(2)
+
+# ==============================================================
+# MANTIKSAL HİYERARŞİ: İÇ İÇE DÖNGÜ MOTORU
+# ==============================================================
+
+for dis_sira in range(36):
+    for ic_sira in range(3):
+        asistan_kalem.forward(120) 
+        asistan_kalem.left(120)  
+
+    asistan_kalem.right(10)
+
+print("Algoritma Tamamlandı: 36 adet üçgen, iç içe döngü mimarisiyle işlendi.")
+turtle.done()
